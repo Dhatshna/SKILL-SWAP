@@ -110,3 +110,22 @@ npm run dev
 | `/api/reports` | Submit user/review/message reports |
 | `/api/admin` | Admin stats, user management, report moderation, reviews oversight |
 
+Code0 Usage Experience
+
+I used Code0 (with OpenRouter – free version) in ‘asks first’ mode to examine all suggested options prior to making any code changes. Changes were thus both limited and easily compared with the original Google Antigravity-based code structure.
+
+Work carried out using Code0
+
+Security & Error handling
+
+Reviewed the Express routes and implemented a common error handling component (server/src/middleware/errorHandler.js comprising both notFound and errorHandler) to stop unprocessed server and database error information from being returned to users.
+
+Implemented a /api/health route to provide information regarding both server and database connectivity.
+
+Request validation
+
+Introduced request validation for the following routes – /api/auth/register, /api/auth/login and /api/exchanges. Any missing or incorrect information results in appropriate 400 error messages being returned in JSON format (as required by the front-end).
+
+Notification counter
+
+Inserted a simple counter into the top menu to indicate how many new exchange requests are waiting to be processed (without introducing any new database or notification services).
